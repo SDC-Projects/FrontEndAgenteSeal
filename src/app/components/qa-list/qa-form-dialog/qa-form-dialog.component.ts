@@ -25,6 +25,7 @@ interface DialogData {
   templateUrl: './qa-form-dialog.component.html',
   styleUrls: ['./qa-form-dialog.component.css']
 })
+
 export class QaFormDialogComponent {
   form: FormGroup;
   mode: 'create' | 'edit';
@@ -40,8 +41,6 @@ export class QaFormDialogComponent {
       Respuesta: [data.qa?.Respuesta || '', Validators.required],
       Tema: [data.qa?.Tema || '', Validators.required]
     });
-
-    // Configurar estilos personalizados para el dialog
     this.dialogRef.addPanelClass('custom-dialog-container');
   }
 

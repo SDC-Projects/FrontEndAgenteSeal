@@ -19,7 +19,6 @@ export class QaDeleteDialogComponent {
     public dialogRef: MatDialogRef<QaDeleteDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { qa: Qa }
   ) {
-    // Configurar estilos personalizados para el dialog
     this.dialogRef.addPanelClass('custom-delete-dialog-container');
   }
 

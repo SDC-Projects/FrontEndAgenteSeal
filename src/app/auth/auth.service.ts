@@ -3,15 +3,14 @@ import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-// Asegúrate de que ambas interfaces estén importadas
+
 import { LoginResponse, ChangePasswordPayload } from '../models/auth.models';
-import { environment } from '../../environments/environment'; // <-- 1. IMPORTA EL ENTORNO
+import { environment } from '../../environments/environment'; 
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  // 2. USA LA VARIABLE DEL ENTORNO
   private apiUrl = environment.apiUrl;
   private isBrowser: boolean;
 
@@ -32,11 +31,9 @@ export class AuthService {
   }
 
   /**
-   * ---- AÑADE ESTE MÉTODO ----
    * Envía la petición para cambiar la contraseña del usuario.
    */
   changePassword(data: ChangePasswordPayload): Observable<any> {
-    // La respuesta exitosa puede ser un objeto como { message: '...' }
     return this.http.post<any>(`${this.apiUrl}/login/change-password`, data);
   }
 

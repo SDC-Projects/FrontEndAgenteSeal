@@ -10,20 +10,10 @@ export class QaService {
 
   constructor(private http: HttpClient) {}
 
-  // --- FUNCIÓN MODIFICADA ---
-  getAll(
-    page: number, 
-    pageSize: number,
-    search?: string,     // <-- Nuevo parámetro opcional
-    sortBy?: string,     // <-- Nuevo parámetro opcional
-    sortOrder?: string   // <-- Nuevo parámetro opcional
-  ): Observable<PaginatedResponse> {
-    
+  getAll(page: number, pageSize: number,search?: string,sortBy?: string,sortOrder?: string ): Observable<PaginatedResponse> {
     let params = new HttpParams()
       .set('page', page)
       .set('page_size', pageSize);
-
-    // Añade los nuevos parámetros solo si tienen un valor
     if (search) {
       params = params.set('search', search);
     }
@@ -35,7 +25,6 @@ export class QaService {
     return this.http.get<PaginatedResponse>(this.apiUrl, { params });
   }
 
-  // Las demás funciones (getById, create, update, delete) no necesitan cambios
   getById(id: number): Observable<Qa> {
     return this.http.get<Qa>(`${this.apiUrl}/${id}`);
   }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http'; // 1. Importa HttpErrorResponse
+import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,8 +10,6 @@ import { AuthService } from '../../auth/auth.service';
 import { ChangePasswordPayload } from '../../models/auth.models';
 import { Router } from '@angular/router';
 import { NgxToastrService } from '../../services/ngx-toastr.service';
-
-
 
 @Component({
   selector: 'app-change-password',
@@ -71,7 +69,6 @@ export class ChangePasswordComponent implements OnInit {
       return;
     }
 
-    // 3. Usa la clave correcta: 'userEmail'
     const loggedInUser = localStorage.getItem('userEmail');
 
     if (!loggedInUser) {
@@ -87,9 +84,8 @@ export class ChangePasswordComponent implements OnInit {
       new_password: newPassword
     };
 
-    // 4. Añade los tipos a 'response' y 'err'
     this.authService.changePassword(payload).subscribe({
-      next: (response: any) => { // Puedes usar un tipo más específico si lo tienes
+      next: (response: any) => { 
         console.log('Respuesta del servidor:', response);
         this.toastr.showSuccess('¡Contraseña cambiada con éxito!', 'Éxito');
         this.form.reset();
@@ -97,7 +93,6 @@ export class ChangePasswordComponent implements OnInit {
       error: (err: HttpErrorResponse) => {
         console.error('Error al cambiar la contraseña:', err);
         const detail = err.error?.detail || 'Ocurrió un error inesperado.';
-        // --- REEMPLAZA ALERT POR TOASTR.SHOWERROR ---
         this.toastr.showError(detail, 'Error');
       }
     });
@@ -107,7 +102,6 @@ export class ChangePasswordComponent implements OnInit {
     this.router.navigate(['/']);
   }
 
-  // --- El resto de tus métodos validadores (sin cambios) ---
   passwordValidator(control: AbstractControl): {[key: string]: any} | null {
     const value = control.value;
     if (!value) return null;

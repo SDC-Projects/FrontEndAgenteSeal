@@ -9,7 +9,6 @@ export interface Qa {
 export interface PaginatedResponse {
   total_items: number;
   items: Qa[];
-  // Puedes añadir total_pages y current_page si los necesitas
 }
 
 export interface QaMapped {

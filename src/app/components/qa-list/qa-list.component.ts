@@ -48,7 +48,6 @@ export class QaListComponent implements AfterViewInit {
   resultsLength = 0;
   isLoadingResults = true;
   
-  // Propiedad para guardar el valor del filtro de búsqueda
   private filterValue = '';
 
   private toastr = inject(NgxToastrService);
@@ -59,23 +58,19 @@ export class QaListComponent implements AfterViewInit {
   constructor(private qaService: QaService, private dialog: MatDialog) { }
 
   ngAfterViewInit() {
-    // Cuando el usuario ordena, siempre vuelve a la primera página
     this.sort.sortChange.subscribe(() => (this.paginator.pageIndex = 0));
-
-    // `merge` combina los eventos de ordenamiento y paginación en un solo stream
     merge(this.sort.sortChange, this.paginator.page)
       .pipe(
         startWith({}),
         switchMap(() => {
           this.isLoadingResults = true;
-          // Llama al servicio con todos los parámetros actuales
           return this.qaService.getAll(
             this.paginator.pageIndex + 1,
             this.paginator.pageSize,
-            this.filterValue,      // Envía el término de búsqueda
-            this.sort.active,      // Envía la columna por la que se ordena (ej: 'Tema')
-            this.sort.direction    // Envía la dirección ('asc' o 'desc')
-          ).pipe(catchError(() => of(null))); // En caso de error en la API, continúa
+            this.filterValue, 
+            this.sort.active,    
+            this.sort.direction   
+          ).pipe(catchError(() => of(null))); 
         }),
         map(data => {
           this.isLoadingResults = false;
@@ -99,23 +94,16 @@ export class QaListComponent implements AfterViewInit {
       });
   }
   
-  // --- MÉTODO applyFilter MODIFICADO ---
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
-    // Guarda el valor para que la próxima llamada a la API lo use
     this.filterValue = filterValue.trim().toLowerCase();
     
-    // Vuelve a la primera página cada vez que buscas
     if (this.paginator) {
       this.paginator.pageIndex = 0;
     }
     
-    // Dispara el evento `page` del paginador para que el `merge` en ngAfterViewInit
-    // se active y recargue los datos desde el servidor con el nuevo filtro
     this.paginator.page.emit(); 
   }
-
-  // --- El resto de tus métodos ---
 
   private reloadData() {
     this.paginator.page.emit();
@@ -123,7 +111,6 @@ export class QaListComponent implements AfterViewInit {
   
   clearFilter(input: HTMLInputElement) {
     input.value = '';
-    // Dispara el applyFilter con un valor vacío para recargar
     this.applyFilter({ target: input } as any);
   }
 

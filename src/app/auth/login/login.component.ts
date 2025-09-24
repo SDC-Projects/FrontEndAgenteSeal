@@ -4,15 +4,13 @@ import { AuthService } from '../auth.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { delay } from 'rxjs';
-
-// --- IMPORTACIONES DE ANGULAR MATERIAL ---
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatCheckboxModule } from '@angular/material/checkbox'; // Para "Recordar sesión"
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner'; // Para el estado de carga
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LoginResponse } from '../../models/auth.models';
 
 @Component({
@@ -21,7 +19,6 @@ import { LoginResponse } from '../../models/auth.models';
   imports: [
     CommonModule,
     FormsModule,
-    // --- AÑADIR MÓDULOS AL COMPONENTE ---
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
@@ -34,12 +31,9 @@ import { LoginResponse } from '../../models/auth.models';
   styleUrls: []
 })
 export class LoginComponent {
-  // --- Propiedades para el formulario ---
   email = 'gbackus@seal.com.pe';
   password = 'MetaAICose4l20.25';
   rememberMe = false;
-
-  // --- Propiedades para la UI ---
   hidePassword = true;
   isLoading = false;
   errorMessage = '';
@@ -50,26 +44,20 @@ export class LoginComponent {
     private router: Router
   ) {}
 
-  // --- Función para mostrar/ocultar la contraseña ---
   togglePasswordVisibility(): void {
     this.hidePassword = !this.hidePassword;
   }
-
-  // --- Función principal de envío del formulario ---
 onSubmit(): void {
     this.errorMessage = '';
     this.successMessage = '';
     this.isLoading = true;
 
     this.authService.login(this.email, this.password).subscribe({
-      // El parámetro 'response' ahora es del tipo LoginResponse
       next: (response: LoginResponse) => {
         this.isLoading = false;
 
-        // 2. Guardamos el TOKEN REAL que viene del API
         localStorage.setItem('authToken', response.access_token);
         
-        // 3. Guardamos el email que se usó para el login
         localStorage.setItem('userEmail', this.email);
 
         this.successMessage = '¡Éxito! Redirigiendo al panel...';
